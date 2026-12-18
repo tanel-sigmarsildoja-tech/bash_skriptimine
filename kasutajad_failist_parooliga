@@ -1,0 +1,13 @@
+#!/bin/bash
+if [ $# -ne 1 ] || [ ! -f "$1" ]; then
+    echo "Kasutusjuhend: $0 <kasutajad_paroolid_fail>"
+    exit 1
+fi
+while IFS= read -r rida || [ -n "$rida" ]; do
+    [ -z "$rida" ] && continue
+    nimi=$(echo "$rida" | cut -d':' -f1)
+    parool=$(echo "$rida" | cut -d':' -f2-)
+    id "$nimi" &>/dev/null || useradd -m -s /bin/bash "$nimi"
+    echo "${nimi}:${parool}" | chpasswd
+    echo "Lisatud/uuendatud: $nimi"
+done < "$1"
