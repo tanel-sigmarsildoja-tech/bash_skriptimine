@@ -1,0 +1,18 @@
+#!/bin/bash
+if [ $# -ne 1 ] || [ ! -f "$1" ]; then
+    echo "Kasutusjuhend: $0 <kasutajate_fail>"
+    exit 1
+fi
+logifail="loodud_kasutajad_paroolidega"
+while IFS= read -r nimi || [ -n "$nimi" ]; do
+    [ -z "$nimi" ] && continue
+    if id "$nimi" &>/dev/null; then
+        echo "Hoiatus: '$nimi' on juba olemas, jätan vahele."
+        continue
+    fi
+    parool=$(pwgen -0 8 1)
+    useradd -m -s /bin/bash "$nimi"
+    echo "${nimi}:${parool}" | chpasswd
+    echo "${nimi}:${parool}" >> "$logifail"
+    echo "Lisatud: $nimi"
+done < "$1"
