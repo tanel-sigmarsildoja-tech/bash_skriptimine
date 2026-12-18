@@ -1,4 +1,12 @@
 #!/bin/bash
+if [ -n "$SUDO_USER" ]; then
+    echo "Viga: skripti ei tohi käivitada sudo kaudu! Logi sisse otse root kasutajana."
+    exit 1
+fi
+if [ "$EUID" -ne 0 ]; then
+    echo "Viga: seda skripti saab käivitada ainult root kasutaja!"
+    exit 1
+fi
 if [ $# -ne 1 ] || [ ! -f "$1" ]; then
     echo "Kasutusjuhend: $0 <kasutajate_fail>"
     exit 1
