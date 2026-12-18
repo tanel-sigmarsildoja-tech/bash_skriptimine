@@ -1,0 +1,11 @@
+#!/bin/bash
+if [ $# -ne 2 ] || [ ! -f "$1" ] || [ ! -f "$2" ]; then
+    echo "Kasutusjuhend: $0 <kasutajad_fail> <paroolid_fail>"
+    exit 1
+fi
+paste -d':' "$1" "$2" | while IFS=':' read -r nimi parool; do
+    [ -z "$nimi" ] && continue
+    id "$nimi" &>/dev/null || useradd -m -s /bin/bash "$nimi"
+    echo "${nimi}:${parool}" | chpasswd
+    echo "Lisatud kasutaja '$nimi' parooliga."
+done
