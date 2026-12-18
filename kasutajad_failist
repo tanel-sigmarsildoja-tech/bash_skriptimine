@@ -1,0 +1,10 @@
+#!/bin/bash
+if [ $# -ne 1 ] || [ ! -f "$1" ]; then
+    echo "Kasutusjuhend: $0 <kasutajate_fail>"
+    exit 1
+fi
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+while IFS= read -r nimi || [ -n "$nimi" ]; do
+    [ -z "$nimi" ] && continue
+    bash "$SCRIPT_DIR/lisa_kasutaja" "$nimi"
+done < "$1"
