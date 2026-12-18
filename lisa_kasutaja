@@ -1,0 +1,19 @@
+#!/bin/bash
+if [ $# -ne 1 ]; then
+    echo "Kasutusjuhend: $0 <kasutajanimi>"
+    exit 1
+fi
+kasutajanimi="$1"
+if id "$kasutajanimi" &>/dev/null; then
+    echo "Viga: kasutaja '$kasutajanimi' on juba olemas."
+    exit 1
+fi
+useradd -m -s /bin/bash "$kasutajanimi"
+if [ $? -eq 0 ]; then
+    echo "Kasutaja '$kasutajanimi' on edukalt lisatud."
+    grep "^${kasutajanimi}:" /etc/passwd
+    ls -la "/home/$kasutajanimi"
+else
+    echo "Viga: kasutaja lisamine ebaõnnestus."
+    exit 1
+fi
